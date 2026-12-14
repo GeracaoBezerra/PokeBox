@@ -16,6 +16,21 @@
    grid (1 = direita, -1 = esquerda). */
 .item {
   --lado: 1;
+  min-width: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .grade[aria-busy="false"] > .item:nth-child(-n + 4) {
+    animation: dealCard var(--tempo-medio) var(--curva-entrar) var(--deal-delay, 0ms) backwards;
+  }
+
+  .item:nth-child(2) { --deal-delay: 30ms; }
+  .item:nth-child(3) { --deal-delay: 60ms; }
+  .item:nth-child(4) { --deal-delay: 90ms; }
+
+  @keyframes dealCard {
+    from { opacity: 0.6; transform: translateY(8px) rotate(-1deg); }
+  }
 }
 
 /* 4 colunas: a 3ª e a 4ª abrem para a esquerda */

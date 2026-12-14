@@ -216,11 +216,9 @@ export default function CatalogPage() {
   return (
     <div className={s.pagina}>
       <header className={s.cabecalho}>
-        <span className={s.eyebrow}>Explore o universo Pokémon TCG</span>
         <h1>Catálogo de cartas</h1>
-        <p>Encontre sua próxima carta, complete sua coleção e descubra novas possibilidades de troca.</p>
       </header>
-      <div className={s.barra}>
+      <div className={`${s.barra} ${s.catalogControls}`}>
         <label className={s.campo}>
           Idioma
           <select value={lang} onChange={(e) => trocarIdioma(e.target.value)}>
@@ -280,8 +278,8 @@ export default function CatalogPage() {
               erro={minhasCartas.erro}
               texto={
                 minhasCartas.minhas
-                  ? "Não conseguimos atualizar sua wishlist e sua coleção. Os botões Quero e Tenho mostram o que sabíamos antes."
-                  : "Não conseguimos carregar sua wishlist e sua coleção, então os botões Quero e Tenho ficam desligados por enquanto."
+                  ? "Não conseguimos atualizar sua wishlist e sua coleção. Os botões Wishlist e Tenho mostram os últimos dados disponíveis."
+                  : "Não conseguimos carregar sua wishlist e sua coleção. Os botões Wishlist e Tenho estão temporariamente indisponíveis."
               }
               onTentarDeNovo={minhasCartas.recarregar}
             />

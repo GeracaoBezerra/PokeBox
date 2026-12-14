@@ -1,5 +1,5 @@
-
 .bannerSection {
+  position: relative;
   width: 100%;
   overflow: hidden;
   background-color: var(--fundo);
@@ -14,6 +14,7 @@
   position: relative;
   width: 100%;
   aspect-ratio: 1920 / 600;
+  min-height: 340px;
   overflow: hidden;
   background-color: var(--fundo);
 }
@@ -37,7 +38,7 @@
 .bannerContent {
   position: absolute;
   z-index: 2;
-  top: 50%;
+  top: 47%;
   /* Mesmo limite de largura e mesma margem lateral das seções da home. */
   left: max(var(--esp-24), calc((100% - var(--largura-max)) / 2));
   transform: translateY(-50%);
@@ -48,7 +49,8 @@
 .bannerTitle {
   margin: 0 0 16px;
   color: var(--acento);
-  font-family: 'Bricolage Grotesque', sans-serif;
+  font-family: var(--fonte-titulo);
+  text-wrap: balance;
   font-size: clamp(28px, 3.2vw, 56px);
   font-weight: 700;
   line-height: 1.1;
@@ -57,7 +59,7 @@
 .bannerDescription {
   margin: 0 0 24px;
   color: var(--texto);
-  font-family: 'Figtree', sans-serif;
+  font-family: var(--fonte-corpo);
   font-size: clamp(15px, 1.2vw, 19px);
   line-height: 1.6;
 }
@@ -72,20 +74,17 @@
   border-radius: 6px;
   background-color: var(--acento);
   color: var(--fundo);
-  font-family: 'Figtree', sans-serif;
+  font-family: var(--fonte-corpo);
   font-size: 15px;
   font-weight: 700;
   text-decoration: none;
   transition:
-    background-color 0.2s ease,
-    color 0.2s ease,
-    transform 0.2s ease;
+    background-color var(--tempo-rapido),
+    transform var(--tempo-rapido) var(--curva-entrar);
 }
 
 .bannerButton:hover {
-  background-color: transparent;
-  color: var(--acento);
-  transform: translateY(-2px);
+  background-color: var(--acento-hover);
 }
 
 .bannerButton:focus-visible {
@@ -93,110 +92,103 @@
   outline-offset: 4px;
 }
 
-/* Setas de navegação do Swiper */
-.swiper :global(.swiper-button-prev),
-.swiper :global(.swiper-button-next) {
-  width: 42px;
-  height: 42px;
-  border: 1px solid rgb(239 233 220 / 35%);
-  border-radius: 50%;
-  background-color: rgb(20 38 31 / 70%);
-  color: #efe9dc;
+.controls {
+  display: flex;
+  position: absolute;
+  z-index: 2;
+  bottom: var(--esp-12);
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: var(--raio-pilula);
+  background: var(--overlay);
 }
 
-.swiper :global(.swiper-button-prev)::after,
-.swiper :global(.swiper-button-next)::after {
-  font-size: 16px;
-  font-weight: 700;
+.controls button {
+  display: grid;
+  place-items: center;
+  width: var(--alvo-min);
+  height: var(--alvo-min);
+  background: transparent;
+  border: 0;
+  border-radius: var(--raio-pilula);
+  color: var(--texto);
+  cursor: pointer;
 }
 
-.swiper :global(.swiper-button-prev) {
-  left: 24px;
+.controls button:hover { background: var(--superficie-hover); }
+
+.indicator::before {
+  content: "";
+  width: var(--esp-8);
+  height: var(--esp-8);
+  background: currentColor;
+  border-radius: var(--raio-pilula);
 }
 
-.swiper :global(.swiper-button-next) {
-  right: 24px;
+.indicator[aria-current]::before {
+  width: var(--esp-24);
+  background: var(--acento);
 }
 
-/* Paginação */
-.swiper :global(.swiper-pagination) {
-  bottom: 18px;
-}
-
-.swiper :global(.swiper-pagination-bullet) {
-  width: 9px;
-  height: 9px;
-  background-color: var(--texto);
-  opacity: 0.65;
-}
-
-.swiper :global(.swiper-pagination-bullet-active) {
-  width: 24px;
-  border-radius: 6px;
-  background-color: var(--acento);
-  opacity: 1;
-}
-
-/* Versão mobile */
 @media (max-width: 768px) {
   .banner {
     aspect-ratio: 750 / 900;
+    min-height: 460px;
+    display: flex;
+    align-items: flex-end;
+  }
+
+  .bannerContent::before {
+    content: "";
+    position: absolute;
+    inset: -96px -8% -72px;
+    z-index: -1;
+    background: linear-gradient(transparent, color-mix(in srgb, var(--superficie-funda) 84%, transparent) 96px, var(--superficie-funda));
+    pointer-events: none;
   }
 
   .bannerContent {
-    top: auto;
-    bottom: 12%;
-    left: 7%;
-    width: 86%;
+    position: relative;
+    inset: auto;
+    isolation: isolate;
+    margin: 0 6% 72px;
+    width: 88%;
     transform: none;
   }
 
   .bannerTitle {
     max-width: 440px;
-    margin-bottom: 12px;
+    margin-bottom: var(--esp-12);
     font-size: clamp(28px, 7vw, 42px);
   }
 
   .bannerDescription {
     max-width: 400px;
-    margin-bottom: 18px;
-    font-size: 15px;
+    margin-bottom: var(--esp-16);
     line-height: 1.5;
   }
 
   .bannerButton {
-    min-height: 44px;
-    padding: 0 20px;
-    font-size: 14px;
-  }
-
-  .swiper :global(.swiper-button-prev),
-  .swiper :global(.swiper-button-next) {
-    width: 34px;
-    height: 34px;
-  }
-
-  .swiper :global(.swiper-button-prev)::after,
-  .swiper :global(.swiper-button-next)::after {
-    font-size: 13px;
-  }
-
-  .swiper :global(.swiper-button-prev) {
-    left: 10px;
-  }
-
-  .swiper :global(.swiper-button-next) {
-    right: 10px;
-  }
-
-  .swiper :global(.swiper-pagination) {
-    bottom: 12px;
+    min-height: var(--alvo-min);
+    padding: 0 var(--esp-16);
+    font-size: var(--fs-sm);
   }
 }
 
-/* Respeita a preferência por movimento reduzido */
-@media (prefers-reduced-motion: reduce) {
-  .bannerButton {
-    transition: none;
+@media (prefers-reduced-motion: no-preference) {
+  .indicator::before {
+    transition: width var(--tempo-medio) var(--curva-entrar), background-color var(--tempo-rapido);
+  }
+
+  .bannerButton:active { transform: scale(0.97); }
+
+  .swiper :global(.swiper-wrapper) { transition-timing-function: var(--curva-entrar); }
+
+  .banner:not([inert]) .bannerImage {
+    animation: revealArtwork var(--tempo-carta) var(--curva-entrar);
+  }
+
+  @keyframes revealArtwork {
+    from { transform: scale(1.035); }
   }
 }

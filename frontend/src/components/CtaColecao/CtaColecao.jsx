@@ -106,8 +106,6 @@ export default function CtaColecao() {
     >
       <div className={styles.ctaContainer}>
         <div className={styles.ctaText}>
-          <span className={styles.ctaEyebrow}>Para colecionadores</span>
-
           <h2 id="cta-colecao-titulo" className={styles.ctaTitle}>
             Monte sua <span className={styles.ctaDestaque}>coleção</span>
           </h2>

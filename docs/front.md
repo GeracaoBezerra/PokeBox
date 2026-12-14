@@ -2,6 +2,8 @@
 
 ## Rotas
 
+Na home, os destaques têm pausa manual e param ao focar o link. Com movimento reduzido, a navegação é manual e a grade de cartas aparece sem animação.
+
 | Rota | Tela | Acesso |
 |---|---|---|
 | `/` | Home | pública |

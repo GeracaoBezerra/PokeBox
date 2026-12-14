@@ -15,6 +15,19 @@
   background: var(--overlay);
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .modal[open] { animation: openDialog var(--tempo-medio) var(--curva-entrar); }
+  .modal[open]::backdrop { animation: dimBackground var(--tempo-rapido) ease-out; }
+
+  @keyframes openDialog {
+    from { opacity: 0; transform: scale(0.97); }
+  }
+
+  @keyframes dimBackground {
+    from { opacity: 0; }
+  }
+}
+
 .titulo {
   margin: 0 0 var(--esp-12);
   font-family: var(--fonte-titulo);

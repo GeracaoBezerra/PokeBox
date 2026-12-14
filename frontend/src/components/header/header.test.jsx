@@ -1,4 +1,5 @@
 import { screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { http as rota, HttpResponse } from "msw";
 import { describe, expect, it } from "vitest";
 import { CONFIG } from "../../config";
@@ -75,6 +76,16 @@ describe("Header", () => {
     expect(within(nav).getByRole("link", { name: "Marketplace" })).toHaveAttribute("aria-current", "page");
     expect(within(nav).getByRole("link", { name: "Home" })).not.toHaveAttribute("aria-current");
     expect(within(nav).getByRole("link", { name: "Cartas" })).not.toHaveAttribute("aria-current");
+  });
+
+  it("fecha a navegação móvel com Escape e devolve o foco ao botão", async () => {
+    renderWithProviders(<Header />, { service: criarSessaoFalsa(null) });
+    const menu = screen.getByRole("button", { name: "Abrir menu" });
+    await userEvent.click(menu);
+    within(navegacao()).getByRole("link", { name: "Cartas" }).focus();
+    await userEvent.keyboard("{Escape}");
+    expect(menu).toHaveAttribute("aria-expanded", "false");
+    expect(menu).toHaveFocus();
   });
 
   it("marca a Home na raiz", () => {

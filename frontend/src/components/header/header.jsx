@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import {
   Menu,
   X,
@@ -84,10 +84,17 @@ function MinhaArea({ aoNavegar, pendencias = SEM_PENDENCIAS }) {
 
 export default function Header() {
   const [menuAberto, setMenuAberto] = useState(false);
+  const menuButton = useRef(null);
   const session = useSession();
 
   function fecharMenu() {
     setMenuAberto(false);
+  }
+
+  function handleMenuKey(event) {
+    if (event.key !== "Escape" || !menuAberto) return;
+    fecharMenu();
+    menuButton.current?.focus();
   }
 
   return (
@@ -110,6 +117,8 @@ export default function Header() {
             <button
               type="button"
               className={styles.botaoMenu}
+              ref={menuButton}
+              onKeyDown={handleMenuKey}
               onClick={() => setMenuAberto(!menuAberto)}
               aria-label={menuAberto ? "Fechar menu" : "Abrir menu"}
               aria-expanded={menuAberto}
@@ -122,6 +131,7 @@ export default function Header() {
 
         <nav
           id="menu-navegacao"
+          onKeyDown={handleMenuKey}
           className={`${styles.navegacao} ${
             menuAberto ? styles.navegacaoAberta : ""
           }`}

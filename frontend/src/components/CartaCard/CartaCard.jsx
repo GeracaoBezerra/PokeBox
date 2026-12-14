@@ -114,6 +114,12 @@ export default function CartaCard({ carta, lang, link, estadoLink, painel = true
           </div>
         )}
       </div>
+      {acoes && (set || numeroTexto) && (
+        <p className={styles.edition} aria-hidden="true">
+          {set && <span>{set}</span>}
+          {numeroTexto && <span>{numeroTexto}</span>}
+        </p>
+      )}
       {acoes}
     </div>
   );

@@ -17,10 +17,10 @@ export default function AuthLayout({
       <BackgroundVideo />
       <main className="card">
         <div className="logo">
-          <Logo variante="simbolo" tamanho={80} />
+          <Logo variante="simbolo" tamanho={80} decorativa />
           <span>Poke<b>Box</b></span>
         </div>
-        <p className="sub">{subtitle}</p>
+        <h1 className="sub">{subtitle}</h1>
 
         {children}
 

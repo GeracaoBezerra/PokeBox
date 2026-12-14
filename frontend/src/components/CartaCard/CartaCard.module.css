@@ -12,6 +12,24 @@
   transition: z-index 0s linear var(--tempo-medio);
 }
 
+.edition {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--esp-4);
+  margin-top: var(--esp-8);
+  color: var(--texto-suave);
+  font-size: var(--fs-xs);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.edition span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.edition span + span { flex-shrink: 0; }
+
 /* Carta + painel andam juntos ("salto" para a frente) */
 .palco {
   position: relative;
@@ -221,6 +239,9 @@
 
 /* Respeita a preferência por movimento reduzido */
 @media (prefers-reduced-motion: reduce) {
+  .carta:hover .palco,
+  .carta:has(.link:focus-visible) .palco { transform: none; }
+
   .carta,
   .palco,
   .imagem,

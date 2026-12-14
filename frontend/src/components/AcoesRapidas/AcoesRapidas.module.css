@@ -1,11 +1,12 @@
 .acoes {
+  container-type: inline-size;
   display: flex;
   gap: var(--esp-8);
   margin-top: var(--esp-8);
 }
 
 .botao {
-  flex: 1;
+  flex: 1 1 auto;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -20,8 +21,33 @@
   font-size: var(--fs-sm);
   cursor: pointer;
   transition:
+    background-color var(--tempo-rapido),
     border-color var(--tempo-rapido),
     color var(--tempo-rapido);
+}
+
+.botao svg { flex-shrink: 0; }
+
+@container (max-width: 12rem) {
+  .botao {
+    flex: 1 1 0;
+    flex-direction: column;
+    padding: var(--esp-4) 0;
+    gap: 0;
+    font-size: var(--fs-xs);
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .botao svg { transition: transform var(--tempo-rapido) var(--curva-entrar); }
+  .botao:active:not(:disabled) svg { transform: scale(0.82); }
+  .botao[aria-pressed="true"] svg { animation: markWishlist var(--tempo-medio) var(--curva-entrar); }
+
+  @keyframes markWishlist {
+    from { transform: scale(0.7); }
+    60% { transform: scale(1.14); }
+  }
 }
 
 .largo { width: 100%; }

@@ -137,7 +137,9 @@
 
 .login-page .sub {
   margin: 6px 0 22px;
-  font-size: 14px;
+  font-size: var(--fs-md);
+  font-weight: var(--peso-medio);
+  text-wrap: balance;
   color: var(--texto-suave);
 }
 

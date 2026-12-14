@@ -232,6 +232,17 @@
 
 .ativo {
   color: var(--acento);
+  background-color: color-mix(in srgb, var(--acento) 12%, transparent);
+  font-weight: var(--peso-semi);
+}
+
+@media (min-width: 1024px) {
+  .navegacao { justify-content: space-between; }
+
+  .grupo {
+    display: flex;
+    gap: var(--esp-8);
+  }
 }
 
 .selo {
@@ -301,9 +312,37 @@
     display: flex;
   }
 
+  .grupo {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--esp-4);
+  }
+
+  .tituloGrupo {
+    position: static;
+    grid-column: 1 / -1;
+    width: auto;
+    height: auto;
+    clip-path: none;
+    padding: var(--esp-4) var(--esp-12);
+    color: var(--acento);
+    font-weight: var(--peso-semi);
+  }
+
   .linkNav {
     min-height: var(--alvo-min);
-    padding: var(--esp-12);
+    padding: var(--esp-8);
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .navegacaoAberta {
+    animation: openMenu var(--tempo-medio) var(--curva-entrar);
+  }
+
+  @keyframes openMenu {
+    from { opacity: 0; transform: translateY(-8px); }
   }
 }
 

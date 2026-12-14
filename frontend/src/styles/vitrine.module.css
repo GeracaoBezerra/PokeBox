@@ -104,6 +104,14 @@
   .busca > .campo:first-child { flex-basis: 100%; }
   .busca > .campo:nth-child(2) { flex: 1; }
   .barra > .campo { width: 100%; }
+  .catalogControls {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    gap: var(--esp-8);
+    margin-bottom: var(--esp-16);
+    padding-bottom: var(--esp-16);
+  }
+  .catalogControls select { padding-inline: var(--esp-4); }
 }
 
 .chips .limparChips { border-style: dashed; color: var(--acento); }

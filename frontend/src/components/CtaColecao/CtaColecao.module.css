@@ -27,15 +27,6 @@
   max-width: 560px;
 }
 
-.ctaEyebrow {
-  color: var(--acento);
-  font-family: var(--fonte-dados);
-  font-size: var(--fs-xs);
-  font-weight: var(--peso-medio);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
 .ctaTitle {
   color: var(--texto);
   font-family: var(--fonte-titulo);
